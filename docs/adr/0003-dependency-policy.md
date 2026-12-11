@@ -13,10 +13,10 @@
 Recorded retrospectively. The module depends on the standard library and two
 sibling libraries by the same author:
 
-- `github.com/justusschock/concurrency` for `Future` (the result type of
+- `github.com/justusperillieux/concurrency` for `Future` (the result type of
   `Manager.Submit`), `Failed`, `Go`, and the shared sentinels
   `ErrInvalidLimit` and `ErrClosed`.
-- `github.com/justusschock/lifecycle` (root and `handoff` packages) for
+- `github.com/justusperillieux/lifecycle` (root and `handoff` packages) for
   the integrity-checked artifact envelope, its validation, and the
   `ErrInvalidArtifact`/`ErrIntegrity` sentinels used by the `handoff`
   package.

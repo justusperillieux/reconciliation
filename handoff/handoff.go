@@ -13,13 +13,13 @@ import (
 	"slices"
 	"time"
 
-	lifecycle "github.com/justusschock/lifecycle"
-	lifecyclehandoff "github.com/justusschock/lifecycle/handoff"
-	reconciliation "github.com/justusschock/reconciliation"
+	lifecycle "github.com/justusperillieux/lifecycle"
+	lifecyclehandoff "github.com/justusperillieux/lifecycle/handoff"
+	reconciliation "github.com/justusperillieux/reconciliation"
 )
 
 const (
-	mediaType     = "application/vnd.justusschock.reconciliation+json"
+	mediaType     = "application/vnd.justusperillieux.reconciliation+json"
 	schemaVersion = 1
 )
 

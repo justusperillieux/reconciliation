@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	lifecycle "github.com/justusschock/lifecycle"
-	lifecyclehandoff "github.com/justusschock/lifecycle/handoff"
-	reconciliation "github.com/justusschock/reconciliation"
+	lifecycle "github.com/justusperillieux/lifecycle"
+	lifecyclehandoff "github.com/justusperillieux/lifecycle/handoff"
+	reconciliation "github.com/justusperillieux/reconciliation"
 )
 
-const testMediaType = "application/vnd.justusschock.reconciliation+json"
+const testMediaType = "application/vnd.justusperillieux.reconciliation+json"
 
 type testSpec struct {
 	Name string `json:"name"`

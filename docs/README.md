@@ -1,7 +1,7 @@
 # reconciliation documentation
 
 Requirements (PRDs) and architecture decisions (ADRs) for
-`github.com/justusschock/reconciliation`. The process is described in
+`github.com/justusperillieux/reconciliation`. The process is described in
 [ADR-0001](adr/0001-record-architecture-decisions.md) and
 [AGENTS.md](../AGENTS.md). New documents start from the templates:
 [PRD template](prd/TEMPLATE.md), [ADR template](adr/TEMPLATE.md).

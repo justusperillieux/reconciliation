@@ -11,7 +11,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/justusschock/concurrency"
+	"github.com/justusperillieux/concurrency"
 )
 
 type managerSpec struct {

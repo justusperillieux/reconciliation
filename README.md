@@ -43,12 +43,12 @@ transport or daemon, and performs no logging.
 ## Installation
 
 ```sh
-go get github.com/justusschock/reconciliation@latest
+go get github.com/justusperillieux/reconciliation@latest
 ```
 
 Requires Go 1.25 or newer. Dependencies: the standard library,
-[`concurrency`](https://github.com/justusschock/concurrency) and
-[`lifecycle`](https://github.com/justusschock/lifecycle).
+[`concurrency`](https://github.com/justusperillieux/concurrency) and
+[`lifecycle`](https://github.com/justusperillieux/lifecycle).
 
 ## Quick start
 
@@ -215,7 +215,7 @@ with its absolute retry deadline. Convert `Manager.Pending()` to
 `handoff.Pending`, export with `handoff.NewExporter`, adopt with
 `handoff.NewAdopter`, and resubmit on the successor, honouring a future
 `RetryAt` ([`handoff.ExampleExporter`](handoff/example_test.go)). Artifacts
-use media type `application/vnd.justusschock.reconciliation+json`, schema
+use media type `application/vnd.justusperillieux.reconciliation+json`, schema
 version 1, canonical key order and UTC deadlines. A `Codec` encodes
 specifications: `Marshal` may reuse scratch storage, while `Unmarshal` must
 return an independently owned value (for example `bytes.Clone(data)`).
@@ -224,8 +224,8 @@ return an independently owned value (for example `bytes.Clone(data)`).
 
 | Package | Description |
 |---|---|
-| [`github.com/justusschock/reconciliation`](https://pkg.go.dev/github.com/justusschock/reconciliation) | Plans, engine, retry policy, manager and status events. |
-| [`github.com/justusschock/reconciliation/handoff`](https://pkg.go.dev/github.com/justusschock/reconciliation/handoff) | Export and adoption of pending work through lifecycle artifacts. |
+| [`github.com/justusperillieux/reconciliation`](https://pkg.go.dev/github.com/justusperillieux/reconciliation) | Plans, engine, retry policy, manager and status events. |
+| [`github.com/justusperillieux/reconciliation/handoff`](https://pkg.go.dev/github.com/justusperillieux/reconciliation/handoff) | Export and adoption of pending work through lifecycle artifacts. |
 
 Packages under `internal/` (currently `internal/conformance`, a
 function-field `Adapter` used for testing) are not part of the API.
@@ -254,7 +254,7 @@ function-field `Adapter` used for testing) are not part of the API.
 
 - [docs/README.md](docs/README.md): requirements (PRD) and architecture
   decision records.
-- API reference on [pkg.go.dev](https://pkg.go.dev/github.com/justusschock/reconciliation).
+- API reference on [pkg.go.dev](https://pkg.go.dev/github.com/justusperillieux/reconciliation).
 
 ## Contributing
 

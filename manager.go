@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/justusschock/concurrency"
+	"github.com/justusperillieux/concurrency"
 )
 
 var (
