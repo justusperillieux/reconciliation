@@ -158,6 +158,23 @@ func ExampleManager_Pending() {
 	// queued true
 }
 
+func ExampleManager_Forget() {
+	ctx := context.Background()
+	manager, err := reconciliation.NewManager[[]byte, string](&blockingReconciler{}, 1, bytes.Clone)
+	if err != nil {
+		panic(err)
+	}
+	work := manager.Submit(ctx, reconciliation.Desired[[]byte]{Key: "retired", Generation: 7})
+	if _, err := work.Await(ctx); err != nil {
+		panic(err)
+	}
+	fmt.Println(manager.Forget("retired"))
+	if err := manager.Close(ctx); err != nil {
+		panic(err)
+	}
+	// Output: true
+}
+
 type blockingReconciler struct {
 	started chan struct{}
 	release chan struct{}

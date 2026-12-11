@@ -8,6 +8,11 @@ While the major version is `0`, a minor release may break the API.
 
 ## [Unreleased]
 
+### Added
+
+- `Manager.Forget` releases an idle key's generation record when a resource
+  is retired.
+
 ## [0.2.0] - 2026-12-11
 
 ### Changed

@@ -159,6 +159,51 @@ func TestManagerSerializesKeysAndBoundsActiveWork(t *testing.T) {
 	})
 }
 
+// FR-RECON-21
+func TestManagerForgetOnlyIdleKeys(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		ctx := context.Background()
+		release := make(chan struct{})
+		reconciler := reconcilerFunc[managerSpec, string](func(_ context.Context, desired Desired[managerSpec]) (Result[string], error) {
+			if desired.Key == "active" && desired.Generation == 7 {
+				<-release
+			}
+			return managerResult(desired, "ok"), nil
+		})
+		manager, err := NewManager(reconciler, 1, cloneManagerSpec)
+		if err != nil {
+			t.Fatal(err)
+		}
+		active := manager.Submit(ctx, managerDesired("active", 7))
+		queued := manager.Submit(ctx, managerDesired("queued", 7))
+		synctest.Wait()
+		forgotActive := manager.Forget("active")
+		forgotQueued := manager.Forget("queued")
+		close(release)
+		if forgotActive || forgotQueued {
+			t.Fatalf("Forget() removed live work: active %t, queued %t", forgotActive, forgotQueued)
+		}
+		if _, err := active.Await(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := queued.Await(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := manager.Submit(ctx, managerDesired("queued", 1)).Await(ctx); !errors.Is(err, ErrSuperseded) {
+			t.Fatalf("older generation before Forget() error = %v, want ErrSuperseded", err)
+		}
+		if !manager.Forget("queued") || manager.Forget("queued") {
+			t.Fatal("Forget() should remove an idle key exactly once")
+		}
+		if _, err := manager.Submit(ctx, managerDesired("queued", 1)).Await(ctx); err != nil {
+			t.Fatalf("new generation sequence after Forget() error = %v", err)
+		}
+		if err := manager.Close(ctx); err != nil {
+			t.Fatal(err)
+		}
+	})
+}
+
 // FR-RECON-11
 func TestManagerCoalescesEqualAndSupersedesPendingGenerations(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {

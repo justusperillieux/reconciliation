@@ -297,6 +297,21 @@ func (manager *Manager[S, O]) Pending() []Pending[S] {
 	return pending
 }
 
+// Forget removes an idle key's generation record and reports whether it was
+// removed. It is safe to call concurrently with Submit. Active and pending
+// work, including scheduled requeues, keeps its generation record. After a
+// successful forget, the next submission starts a fresh generation sequence.
+func (manager *Manager[S, O]) Forget(key Key) bool {
+	manager.mu.Lock()
+	defer manager.mu.Unlock()
+	state := manager.states[key]
+	if state == nil || state.active != nil || state.pending != nil {
+		return false
+	}
+	delete(manager.states, key)
+	return true
+}
+
 // Close atomically stops admission and fails work that has not started. Active
 // calls may finish normally until ctx expires. On expiry, their manager-owned
 // context and futures fail with the shutdown cause.
