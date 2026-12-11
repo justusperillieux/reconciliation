@@ -29,3 +29,4 @@ Requirements (PRDs) and architecture decisions (ADRs) for
 | [0011](adr/0011-supported-go-versions.md) | Supported Go versions | Accepted |
 | [0012](adr/0012-testing-strategy.md) | Testing strategy | Accepted |
 | [0013](adr/0013-continuous-integration.md) | Continuous integration and local hooks | Accepted |
+| [0014](adr/0014-forget-idle-manager-keys.md) | Explicit cleanup of idle manager keys | Accepted |

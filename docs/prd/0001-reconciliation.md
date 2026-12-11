@@ -5,8 +5,8 @@
 | Status | Accepted |
 | Implementation | Complete |
 | Owners | Justus Perillieux |
-| Related ADRs | ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0009, ADR-0010, ADR-0011, ADR-0012, ADR-0013 |
-| Last updated | 2026-10-18 |
+| Related ADRs | ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0009, ADR-0010, ADR-0011, ADR-0012, ADR-0013, ADR-0014 |
+| Last updated | 2026-12-11 |
 
 Recorded retrospectively for the first public release; describes the library
 as implemented.
@@ -99,6 +99,7 @@ or transport.
 | FR-RECON-18 | Adoption rejects wrong media types, unsupported versions, digest mismatches, invalid or duplicate entries, invalid deadlines, unknown fields and trailing data; export rejects invalid or duplicate entries and unencodable deadlines; nil codecs are rejected; codec errors and context causes are preserved. | MUST |
 | FR-RECON-19 | Export copies each codec output before the next `Marshal` call; adopted specifications do not alias artifact bytes when the codec honours its ownership contract. | MUST |
 | FR-RECON-20 | Engine retry delays and manager requeues use the standard library clock by default; a `Clock` supplied with `WithClock` or a `ManagerClock` supplied with `WithManagerClock` replaces it (the manager clock's `Now` also determines `Pending.RetryAt`). A nil or typed-nil clock, or an `After` that returns a nil channel, is reported with `ErrNilClock`. | MUST |
+| FR-RECON-21 | `Manager.Forget` removes the highest observed generation for an idle key. It reports whether it removed a key and preserves active work and pending work, including scheduled requeues. A later submission can start a new generation sequence for a forgotten key. | MUST |
 
 ## 5. Non-functional requirements
 
@@ -143,6 +144,7 @@ func WithManagerClock(ManagerClock) ManagerOption // ManagerClock: Now() time.Ti
 func WithManagerStatusSink(StatusSink) ManagerOption
 func (*Manager[S, O]) Submit(context.Context, Desired[S]) *concurrency.Future[Result[O]]
 func (*Manager[S, O]) Pending() []Pending[S]
+func (*Manager[S, O]) Forget(Key) bool
 func (*Manager[S, O]) Close(context.Context) error
 
 func WithStatusSink(context.Context, StatusSink) context.Context
@@ -180,6 +182,7 @@ func (*Adopter[S]) Adopt(context.Context, lifecyclehandoff.Artifact) ([]Pending[
 | Handoff rejects invalid input and preserves causes | FR-RECON-18 | `TestExportRejectsInvalidPendingState`, `TestAdoptRejectsInvalidPendingStateAndTrailingData`, `TestConstructorsRejectNilCodecs`, `TestCodecErrorsArePreserved`, `TestHandoffHonorsCanceledContexts` |
 | Codec buffers are owned correctly | FR-RECON-19 | `TestExportOwnsEachCodecBufferBeforeMarshalingTheNextSpec`, `TestAdoptedCodecBytesDoNotAliasArtifactData` |
 | Supplied clocks are honoured; nil clocks are rejected | FR-RECON-20 | `TestEngineHonoursSuppliedClock`, `TestEngineReportsNilClockChannel`, `TestEngineRejectsInvalidConfigurationBeforeAdapterCalls`, `TestManagerHonoursSuppliedClock`, `TestManagerReportsNilClockChannel`, `TestNewManagerValidatesRequiredConfiguration` |
+| Forgetting clears idle generation records and preserves queued work | FR-RECON-21 | `TestManagerForgetOnlyIdleKeys` |
 | Go floor and module hygiene | NFR-RECON-04 | `TestModuleCompatibilityPolicy` |
 | CI supply-chain policy | NFR-RECON-05 | `TestCIWorkflowPolicy` |
 

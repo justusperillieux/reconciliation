@@ -186,6 +186,10 @@ generation pending until an absolute deadline, visible as
 fails pending work with `concurrency.ErrClosed`, lets active work finish
 until its context ends, then cancels it with one shutdown cause.
 
+Call `Manager.Forget(key)` after retiring a resource's submission source to
+release its idle generation record. The call reports whether a record was
+removed. A later submission for that key can start again at generation one.
+
 ### Clocks
 
 By default the engine waits between retries with `time.After`, and the
