@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/justusschock/reconciliation"
-	"github.com/justusschock/reconciliation/internal/conformance"
+	"github.com/justusperillieux/reconciliation"
+	"github.com/justusperillieux/reconciliation/internal/conformance"
 )
 
 func TestAdapterDelegatesToFunctions(t *testing.T) {

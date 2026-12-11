@@ -70,8 +70,8 @@ No behaviour is added or changed before the documents that govern it say so.
 1. **Small, explicit contracts.** Every exported type and function documents
    its behaviour, errors, concurrency safety and cancellation.
 2. **Dependencies.** Standard library first. Besides it, only
-   `github.com/justusschock/concurrency` and
-   `github.com/justusschock/lifecycle` are allowed (ADR-0003); any new
+   `github.com/justusperillieux/concurrency` and
+   `github.com/justusperillieux/lifecycle` are allowed (ADR-0003); any new
    dependency needs an ADR.
 3. **Errors.** Sentinel errors and typed errors are part of the API; wrap
    with `%w` and test with `errors.Is`/`errors.As`.

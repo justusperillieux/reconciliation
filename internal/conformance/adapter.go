@@ -4,7 +4,7 @@ package conformance
 import (
 	"context"
 
-	"github.com/justusschock/reconciliation"
+	"github.com/justusperillieux/reconciliation"
 )
 
 // Adapter implements reconciliation.Adapter with independently supplied

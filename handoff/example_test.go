@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	reconciliation "github.com/justusschock/reconciliation"
-	reconciliationhandoff "github.com/justusschock/reconciliation/handoff"
+	reconciliation "github.com/justusperillieux/reconciliation"
+	reconciliationhandoff "github.com/justusperillieux/reconciliation/handoff"
 )
 
 // FR-RECON-17, NFR-RECON-01

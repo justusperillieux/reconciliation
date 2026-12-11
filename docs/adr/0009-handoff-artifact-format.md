@@ -40,7 +40,7 @@ wire format.
 ## Decision
 
 We will encode `{"pending":[{"key","generation","spec","retry_at"}]}` with
-media type `application/vnd.justusschock.reconciliation+json` and schema
+media type `application/vnd.justusperillieux.reconciliation+json` and schema
 version 1, sorted by key, with UTC deadlines (zero means ready now) and
 specifications encoded by a caller `Codec`. Adoption validates the artifact
 envelope and digest, the media type and version (`ErrUnsupportedVersion`),
